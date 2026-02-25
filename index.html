@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>കടം ആപ്പ്</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manjari:wght@700&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* പശ്ചാത്തലത്തിൽ മനോഹരമായ ഗ്രേഡിയന്റ് */
+            background: linear-gradient(45deg, #00b09b, #96c93d);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .app-card {
+            background: #fff;
+            width: 100%;
+            max-width: 380px;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        /* ഹെഡർ സ്റ്റൈൽ */
+        .header {
+            background: linear-gradient(to right, #ff512f, #dd2476);
+            padding: 20px;
+            color: white;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-family: 'Manjari', sans-serif;
+            font-size: 26px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* പണം കൈമാറുന്ന ചിത്രം */
+        .hero-image {
+            width: 100%;
+            height: 200px;
+            background-image: url('https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=500&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .main-content {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .rupee-symbol {
+            font-size: 45px;
+            background: linear-gradient(to bottom, #11998e, #38ef7d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        /* കളർഫുൾ ബട്ടണുകൾ */
+        .amt-btn {
+            border: none;
+            padding: 18px;
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-3k { background: linear-gradient(to right, #2193b0, #6dd5ed); }
+        .btn-5k { background: linear-gradient(to right, #11998e, #38ef7d); }
+        .btn-10k { background: linear-gradient(to right, #f7971e, #ffd200); }
+        .btn-20k { background: linear-gradient(to right, #eb3349, #f45c43); }
+
+        .amt-btn:active { transform: scale(0.95); }
+
+        /* Custom Popup Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-box {
+            background: white;
+            width: 85%;
+            max-width: 320px;
+            margin: 50% auto;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            animation: popIn 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-title {
+            font-family: 'Manjari', sans-serif;
+            font-size: 18px;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .modal-btns {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .choice-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .yes-btn { background: #28a745; color: white; }
+        .no-btn { background: #dc3545; color: white; }
+
+        footer {
+            padding: 15px;
+            font-size: 12px;
+            color: #666;
+            background: #f9f9f9;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-card">
+    <div class="header">
+        <h1>കടം ആപ്പ്</h1>
+    </div>
+    
+    <div class="hero-image"></div>
+
+    <div class="main-content">
+        <div class="rupee-symbol">₹</div>
+        <p style="font-weight: bold; color: #444;">ആവശ്യമായ തുക തിരഞ്ഞെടുക്കുക</p>
+        
+        <div class="btn-container">
+            <button class="amt-btn btn-3k" onclick="checkAmount(3000)">₹ 3,000</button>
+            <button class="amt-btn btn-5k" onclick="checkAmount(5000)">₹ 5,000</button>
+            <button class="amt-btn btn-10k" onclick="checkAmount(10000)">₹ 10,000</button>
+            <button class="amt-btn btn-20k" onclick="checkAmount(20000)">₹ 20,000</button>
+        </div>
+    </div>
+
+    <footer>© 2024 Kadam App - Secured & Fast</footer>
+</div>
+
+<div id="loanModal" class="modal-overlay">
+    <div class="modal-box">
+        <div class="modal-title">നിങ്ങൾ മുൻപ് പണം എടുത്തിട്ട് കൃത്യമായി തിരിച്ചടച്ചിട്ടുണ്ടോ?</div>
+        <div class="modal-btns">
+            <button class="choice-btn yes-btn" onclick="handleChoice(true)">Yes</button>
+            <button class="choice-btn no-btn" onclick="handleChoice(false)">No</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let pendingAmount = 0;
+
+    function checkAmount(amount) {
+        pendingAmount = amount;
+        if (amount >= 10000) {
+            document.getElementById('loanModal').style.display = 'block';
+        } else {
+            sendWhatsApp(amount);
+        }
+    }
+
+    function handleChoice(isYes) {
+        document.getElementById('loanModal').style.display = 'none';
+        if (isYes) {
+            sendWhatsApp(pendingAmount);
+        } else {
+            alert("ക്ഷമിക്കണം! പഴയ കടം വീട്ടിയവർക്ക് മാത്രമേ ഈ തുക അനുവദിക്കൂ.");
+        }
+    }
+
+    function sendWhatsApp(amount) {
+        const myNumber = "916238412570"; 
+        const message = `ഹലോ, എനിക്ക് ${amount} രൂപ കടം ആവശ്യമുണ്ട്.`;
+        const url = `https://wa.me/${myNumber}?text=${encodeURIComponent(message)}`;
+        window.open(url, '_blank');
+    }
+</script>
+
+</body>
+</html>
